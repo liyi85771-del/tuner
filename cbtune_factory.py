@@ -7,7 +7,7 @@ from envs.cbtune_env import CBTuneEnv
 def make_env():
     with open(os.environ["CBTUNE_CONFIG"],encoding="utf-8") as f: config=json.load(f)
     if config.get("database","mysql")!="mysql":
-        raise ValueError("Bundled openGauss driver contains MySQL commands; supply a verified custom factory")
+        raise ValueError("The built-in environment factory supports only MySQL.")
     from envs.mysql import new_db_agent
     import benchmark
     db=new_db_agent(config["db_info"],config["tuning_list"],config["benchmark_cmd"])

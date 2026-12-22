@@ -1,4 +1,4 @@
-"""CBTune environment adapter; preserves historical baseline environment behavior."""
+"""Database tuning environment for CBTune."""
 import numpy as np
 from .env import Box
 from cbtune import reward_value

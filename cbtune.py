@@ -1,4 +1,4 @@
-"""Paper-aligned CBTune. Run from tuner/: python cbtune.py --help."""
+"""CBTune training loop and command-line interface."""
 import argparse
 import copy
 import importlib
@@ -15,7 +15,7 @@ from utils.misc import batch_block_diag, batch_block_diag_many
 
 
 def bucket_action(action, k=8):
-    """Equations (8)-(9): equal-width bins, right-hand internal boundaries."""
+    """Quantize actions into k equal-width bins. Internal boundaries fall in the upper bin."""
     if not isinstance(k, int) or k < 2:
         raise ValueError("k must be an integer >= 2")
     a = np.clip(np.asarray(action, dtype=np.float64), -1, 1)
@@ -32,7 +32,7 @@ def threshold(episode, initial=.03, minimum=.02, decay=.98):
 
 
 def reward_value(current, default, alpha=1.):
-    """Equation (13); metrics are [throughput, latency, optional QPS]."""
+    """Weight relative throughput gains and latency reductions by alpha and 1 - alpha."""
     if not 0 <= alpha <= 1 or default[0] <= 0:
         raise ValueError("invalid alpha or default throughput")
     r = alpha * (current[0] - default[0]) / default[0]
